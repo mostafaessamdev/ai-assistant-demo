@@ -51,7 +51,18 @@
     ["in arabic", "language"], ["in english", "language"],
     ["sterilise", "sterilization"], ["sterilize", "sterilization"], ["hygiene", "sterilization"], ["clean instruments", "sterilization"],
     ["guarantee", "warranty"], ["waiting time", "wait"], ["how long is the wait", "wait"], ["how busy", "wait"],
-    ["referred", "referral"], ["referral", "referral"]
+    ["referred", "referral"], ["referral", "referral"],
+    ["how much do you charge", "price"], ["what do you charge", "price"], ["what s the damage", "price"],
+    ["how fast", "response"], ["how soon", "response"], ["how quickly", "response"], ["how long until", "response"],
+    ["do you cover", "area"], ["do you serve", "area"], ["my area", "area"], ["which areas", "area"],
+    ["service plan", "plan"], ["care plan", "plan"], ["maintenance contract", "plan"], ["annual plan", "plan"],
+    ["air conditioner", "ac"], ["air con", "ac"], ["split unit", "ac"],
+    ["water heater", "heater"], ["hot water", "heater"],
+    ["fixed price", "quote"], ["before you start", "quote"], ["how much will it cost", "price"],
+    ["who comes", "technician"], ["who is coming", "technician"], ["your technician", "technician"],
+    ["do you guarantee", "warranty"], ["what if it breaks again", "warranty"],
+    ["at night", "emergency"], ["after hours", "emergency"], ["no water", "emergency"], ["no power", "emergency"],
+    ["real company", "demo"], ["real business", "demo"], ["fake company", "demo"], ["made up", "demo"], ["made up company", "demo"]
   ];
 
   const SYN = {
@@ -93,41 +104,58 @@
     veneer: "veneer", veneers: "veneer", sedation: "sedation", guard: "guard", tmj: "tmj", jaw: "tmj"
   };
 
+  Object.assign(SYN, {
+    aircon: "ac", conditioner: "ac", cooling: "ac", cooler: "ac", split: "ac",
+    leaks: "leak", leaking: "leak", drip: "leak", dripping: "leak", seep: "leak", seeping: "leak", burst: "leak",
+    blocked: "drain", blockage: "drain", clog: "drain", clogged: "drain", unblock: "drain",
+    boiler: "heater", geyser: "heater",
+    wc: "toilet", basin: "toilet", tap: "toilet", taps: "toilet", faucet: "toilet", mixer: "toilet",
+    electric: "electric", electrical: "electric", sockets: "electric", switch: "electric", switches: "electric",
+    breaker: "electric", fuse: "electric", wiring: "electric", wire: "electric",
+    installing: "install", installed: "install", fitting: "install", fit: "install",
+    freon: "gas", refrigerant: "gas", r410: "gas", r22: "gas",
+    plans: "plan", contract: "plan", contracts: "plan", subscription: "plan", annual: "plan",
+    technician: "technician", technicians: "technician", plumber: "technician", plumbers: "technician",
+    electrician: "technician", electricians: "technician", engineer: "technician", team: "technician",
+    guarantee: "warranty", guaranteed: "warranty",
+    quote: "quote", estimate: "quote", fixed: "quote",
+    callout: "callout", visit: "callout", attendance: "callout",
+    area: "area", areas: "area", cover: "area", coverage: "area", district: "area", neighborhood: "area", neighbourhood: "area",
+    respond: "response", fast: "response", soon: "response", quickly: "response"
+  });
+
   const SUBJECTS = [
-    { id: "checkup", kw: ["checkup", "cleaning"] },
-    { id: "whitening", kw: ["whitening"] },
-    { id: "filling", kw: ["filling", "cavity", "decay"] },
-    { id: "rootcanal", kw: ["rootcanal", "nerve"] },
-    { id: "crown", kw: ["crown", "zirconia"] },
-    { id: "braces", kw: ["braces", "aligner", "orthodontics", "retainer"] },
-    { id: "implant", kw: ["implant", "missing tooth"] },
-    { id: "kids", kw: ["kid", "child"] },
-    { id: "emergency", kw: ["emergency", "toothache", "swelling", "broken tooth"] },
-    { id: "xray", kw: ["xray"] }
+    { id: "acservice", kw: ["ac", "aircon"] },
+    { id: "gas", kw: ["gas", "refrigerant"] },
+    { id: "install", kw: ["install", "new unit"] },
+    { id: "leak", kw: ["leak", "pipe"] },
+    { id: "drain", kw: ["drain", "sink", "shower"] },
+    { id: "heater", kw: ["heater", "boiler"] },
+    { id: "toilet", kw: ["toilet", "tap", "basin"] },
+    { id: "electric", kw: ["electric", "socket"] },
+    { id: "emergency", kw: ["emergency", "urgent"] },
+    { id: "plan", kw: ["plan", "contract"] }
   ];
 
   const INTENTS = [
+    { id: "callout", kw: ["callout"] },
+    { id: "quote", kw: ["quote"] },
+    { id: "areas", kw: ["area"] },
+    { id: "response", kw: ["response"] },
+    { id: "warranty", kw: ["warranty"] },
+    { id: "parts", kw: ["parts"] },
+    { id: "technician", kw: ["technician"] },
+    { id: "plans", kw: ["plan"] },
+    { id: "emergency", kw: ["emergency"] },
+    { id: "cancel", kw: ["cancel"] },
+    { id: "hours", kw: ["hours"] },
+    { id: "booking", kw: ["booking", "today"] },
+    { id: "payment", kw: ["payment"] },
+    { id: "contact", kw: ["contact"] },
+    { id: "language", kw: ["language"] },
     { id: "price", kw: ["price"] },
     { id: "duration", kw: ["duration"] },
     { id: "includes", kw: ["includes"] },
-    { id: "booking", kw: ["booking", "today"] },
-    { id: "hours", kw: ["hours"] },
-    { id: "insurance", kw: ["insurance", "accept"] },
-    { id: "payment", kw: ["payment"] },
-    { id: "location", kw: ["location"] },
-    { id: "parking", kw: ["parking"] },
-    { id: "contact", kw: ["contact"] },
-    { id: "emergency", kw: ["emergency"] },
-    { id: "kid", kw: ["kid"] },
-    { id: "language", kw: ["language"] },
-    { id: "sterilization", kw: ["sterilization"] },
-    { id: "firstvisit", kw: ["firstvisit"] },
-    { id: "cancel", kw: ["cancel"] },
-    { id: "walkin", kw: ["walkin"] },
-    { id: "nervous", kw: ["nervous", "hurt"] },
-    { id: "warranty", kw: ["warranty"] },
-    { id: "referral", kw: ["referral"] },
-    { id: "wait", kw: ["wait"] },
     { id: "demo", kw: ["demo"] },
     { id: "human", kw: ["human"] },
     { id: "capabilities", kw: ["capabilities"] },
@@ -139,20 +167,20 @@
   /* ---------- topics the page does not cover (honest unknowns) ---------- */
 
   const UNCOVERED = [
-    { kw: ["extraction", "wisdom"], answer:
-      "Taking a tooth out is not on this page, so I will not put a number on it. The studio can tell you in a minute on WhatsApp " + B.whatsapp + ". What the page does cover: a same-day emergency visit is 500 EGP including the X-ray." },
-    { kw: ["gum", "laser"], answer:
-      "Gum treatment is not on this page, so anything I said would be a guess. Ask the studio on WhatsApp " + B.whatsapp + " — they will also say whether you need a referral first." },
-    { kw: ["veneer"], answer:
-      "Veneers are not on this page. The closest thing it covers is a zirconia crown at 4,500 EGP per tooth, but that is a different treatment, so treat it as a rough idea only." },
-    { kw: ["sedation"], answer:
-      "Sedation is not mentioned anywhere on this page, so I cannot tell you whether the studio offers it. WhatsApp " + B.whatsapp + " and they will answer that directly." },
-    { kw: ["denture"], answer:
-      "Dentures are not on this page. If you are weighing up options for a missing tooth, the page does cover implants: from 15,000 EGP per implant, plus 4,500 EGP for the crown on top." },
-    { kw: ["guard", "tmj"], answer:
-      "Night guards and jaw problems are not covered on this page, so I do not know whether the studio treats them. WhatsApp " + B.whatsapp + " is the fastest honest answer." },
-    { kw: ["secondopinion"], answer:
-      "There is nothing on this page about second opinions, so I will not invent a policy. Ask on WhatsApp " + B.whatsapp + ". A second look usually starts with a check-up, 600 EGP." }
+    { kw: ["washing machine", "fridge", "refrigerator", "dishwasher", "appliance"], answer:
+      "Home appliances are not on this page, so I will not pretend we cover them. The office can tell you in a minute on WhatsApp " + B.whatsapp + ". What the page does cover: AC, plumbing and electrical work, with fixed prices." },
+    { kw: ["painting", "paint", "tiling", "tile", "carpentry", "plaster"], answer:
+      "Painting and finishing work is not on this page, so I would be guessing. WhatsApp " + B.whatsapp + " and ask directly — and if it is not something they do, they will say so." },
+    { kw: ["pest", "insects", "cockroach", "termite"], answer:
+      "Pest control is not covered on this page. The honest answer is that I do not know whether they do it: " + B.whatsapp + " on WhatsApp." },
+    { kw: ["camera", "cctv", "alarm", "intercom"], answer:
+      "Cameras, alarms and intercoms are not on this page. The page does cover sockets and wiring from 250 EGP, but that is a different job, so do not read it as a price for CCTV." },
+    { kw: ["roof", "waterproofing", "damp proof"], answer:
+      "Roofing and waterproofing are not on this page, so I will not invent a price. Ask the office on WhatsApp " + B.whatsapp + " — they will tell you whether it is their kind of job." },
+    { kw: ["generator", "ups", "solar", "inverter"], answer:
+      "Generators, solar and inverters are not on this page. WhatsApp " + B.whatsapp + " is the fastest honest answer; the page only prices AC, plumbing and electrical repairs." },
+    { kw: ["gas cylinder", "central gas", "gas line"], answer:
+      "Gas lines and cylinders are not on this page, so I cannot tell you whether they are covered. Ask on WhatsApp " + B.whatsapp + " rather than rely on a guess from me." }
   ];
 
   const GREETINGS = ["hi", "hello", "hey", "good morning", "good evening", "good afternoon", "salam", "salaam", "marhaba", "hola"];
@@ -160,10 +188,10 @@
   /* ---------- suggestion chips ---------- */
 
   const SUGGESTIONS = [
-    { group: "Prices", items: ["How much is a check-up?", "How much is whitening?", "What does braces cost?"] },
-    { group: "Before you come", items: ["What's included in a check-up?", "How long does whitening take?", "Do you take insurance?", "Can I pay in instalments?"] },
-    { group: "Booking and hours", items: ["When are you open?", "How do I book?", "Can I walk in?", "Where are you?"] },
-    { group: "The awkward ones", items: ["Do you see children?", "I'm nervous about dentists", "Can I cancel?", "Do you do implants?"] }
+    { group: "Prices", items: ["How much is an AC service?", "What does a gas refill cost?", "How much to fix a leak?"] },
+    { group: "Before anyone comes", items: ["Is there a callout fee?", "Do you give a fixed price?", "What does an AC service include?", "What if it breaks again?"] },
+    { group: "Booking and coverage", items: ["Do you cover my area?", "How fast can you come?", "Do you come at night?", "How do I book?"] },
+    { group: "The awkward ones", items: ["Do you have a maintenance plan?", "Who comes to my flat?", "Can I cancel?", "Do you fix washing machines?"] }
   ];
 
   /* ---------- helpers ---------- */
@@ -204,53 +232,46 @@
 
   const GENERIC = {
     price: function () {
-      return "Which treatment? A check-up and clean is 600 EGP, whitening 3,500 EGP, a filling from 900 EGP, a root canal from 2,500 EGP, a crown 4,500 EGP, braces from 18,000 EGP, an implant from 15,000 EGP. Ask me about any of them and I will give you the details.";
+      return "Which job? AC service is 450 EGP a unit, a gas refill from 900 EGP, installation 1,200 EGP a unit, a plumbing leak from 350 EGP, a blocked drain 500 EGP, fitting a heater from 700 EGP, sockets from 250 EGP. Ask me about any of them and I will give you the detail.";
     },
     duration: function () {
-      return "Which treatment? A check-up is about 30 minutes, whitening about 60, a filling about 45, a root canal 60 to 90, and braces are 18 to 24 months of monthly visits.";
+      return "Which job? An AC service is 60 to 90 minutes, a gas refill about 90, installation two to three hours, a leak 45 to 60 minutes, a drain about an hour, a heater about two hours.";
     },
     includes: function () {
-      return "Which treatment? A check-up includes the exam, scale and polish and any X-rays you need. Whitening includes two rounds in the chair, take-home trays and a sensitivity kit. Ask me about a specific one and I will list it.";
+      return "Which job? An AC service includes the filter wash, coil clean, gas pressure check and drain flush. A leak repair includes finding it, fixing it and a pressure test. Tell me which one and I will list it properly.";
     },
-    hours: function () {
-      return "We are open Saturday to Thursday 10:00–20:00, and Friday 14:00–20:00. " + B.hoursNote;
+    hours: function () { return B.facts.hours; },
+    areas: function () { return B.facts.areas; },
+    plans: function () {
+      return "The Care Plan is 2,400 EGP a year for one home, up to four AC units: two AC services, one plumbing and drain check, no callout fee on any job, 10% off parts and priority in the queue. You can cancel before the next visit and pay nothing further.";
     },
-    insurance: function () { return B.facts.insurance; },
-    payment: function () { return B.facts.payment; },
-    location: function () { return "We are at " + B.address + ". " + B.addressNote + " " + B.facts.parking; },
-    parking: function () { return B.facts.parking; },
-    contact: function () { return "WhatsApp or call " + B.phone + ". Email is " + B.email + ". " + B.facts.booking; },
-    booking: function () { return B.facts.booking; },
-    emergency: function () {
-      return "For pain, swelling or a broken tooth, come today: the emergency visit is 500 EGP including an X-ray, and slots are held open 10:00–12:00. Call " + B.phone + " before 11:00 and you are almost always seen that morning.";
-    },
-    kid: function () { return B.facts.kidsPolicy; },
-    language: function () { return B.facts.languages; },
-    sterilization: function () { return B.facts.sterilization; },
-    firstvisit: function () { return B.facts.firstVisit; },
-    cancel: function () { return B.facts.cancellation; },
-    walkin: function () { return B.facts.walkin; },
-    nervous: function () { return B.facts.nervous; },
     warranty: function () { return B.facts.warranty; },
-    referral: function () { return B.facts.referral; },
-    wait: function () { return B.facts.wait; },
-    covid: function () { return B.facts.covid; },
+    payment: function () { return B.facts.payment; },
+    contact: function () { return "WhatsApp or call " + B.phone + ". " + B.facts.booking; },
+    booking: function () { return B.facts.booking; },
+    emergency: function () { return B.facts.emergency; },
+    callout: function () { return B.facts.callout; },
+    parts: function () { return B.facts.parts; },
+    technician: function () { return B.facts.technicians; },
+    cancel: function () { return B.facts.cancel; },
+    quote: function () { return B.facts.quote; },
+    response: function () { return B.facts.response; },
+    language: function () { return B.facts.languages; },
     demo: function () {
-      return "I am an AI assistant, and this whole page is a demo: " + B.name + " is a fictional business built to show what this would look like for a real studio. I answer only from the text on this page, in your browser. Nothing is sent anywhere, and there is no real booking at the end.";
+      return "I am the assistant on this page, and the whole page is a demo: Northline Home Services is a fictional company built to show what this would look like for a real one. I answer only from the text on this page, in your browser. Nothing is sent anywhere and no job is ever booked.";
     },
     human: function () {
-      return "I am not a person — I am the demo assistant on this page. For anything a person should answer, the studio's WhatsApp is " + B.whatsapp + " (that number is a placeholder in this demo).";
+      return "I am not a person — I am the demo assistant. On a real version of this site, this is where a WhatsApp handoff would be, to " + B.whatsapp + " (a placeholder number in this demo).";
     },
     capabilities: function () {
-      return "Ask me about services and prices, what is included, how long a visit takes, opening hours, insurance and payment, where the studio is, and how to book. If the page does not answer something, I will say so rather than guess.";
+      return "Ask me about jobs and prices, what each visit includes, how long it takes, coverage areas, the Care Plan, the callout fee, warranty, payment, and how booking works. If the page does not answer something, I will say so rather than invent it.";
     },
-    thanks: function () { return "Any time. If you want a price in writing, the check-up at 600 EGP includes a written plan."; },
-    goodbye: function () { return "Take care. WhatsApp " + B.whatsapp + " when you want a slot."; },
+    thanks: function () { return "Any time. If you want a fixed price before anyone comes out, WhatsApp " + B.whatsapp + " with what is wrong and your area."; },
+    goodbye: function () { return "Take care. The emergency line is " + B.phone + " if something gives way tonight."; },
     greeting: function () {
-      return "Hello. I can answer questions about services and prices, hours, insurance and booking — all from this page. What would you like to know?";
+      return "Hello. I can answer questions about AC, plumbing and electrical jobs, prices, coverage areas and booking — all from this page. What is the problem?";
     }
   };
-
   /* ---------- matching ---------- */
 
   const STOP = new Set(("a an the is are was were be been do does did i you your yours we they it its of to in on at " +
@@ -304,35 +325,32 @@
   }
 
   const SOURCE = {
-    price: "Prices", duration: "Services", includes: "Services", booking: "Booking",
-    hours: "Opening hours", insurance: "Insurance and payment", payment: "Insurance and payment",
-    location: "Getting here", parking: "Getting here", contact: "Contact", emergency: "Same-day emergency",
-    kid: "Children", language: "The studio", sterilization: "The studio", firstvisit: "First visit",
-    cancel: "Cancellation", walkin: "Booking", nervous: "Nervous patients", warranty: "After treatment",
-    referral: "Before you come", wait: "Waiting time", covid: "The studio", demo: "About this demo",
-    human: "About this demo", capabilities: "About this demo", thanks: "About this demo",
-    goodbye: "About this demo", greeting: "About this demo"
+    price: "Prices", duration: "Jobs", includes: "Jobs", booking: "Booking",
+    hours: "Opening hours", areas: "Coverage", plans: "Care Plan", warranty: "Guarantee",
+    payment: "Payment", contact: "Contact", emergency: "Emergency line", callout: "Callout fee",
+    parts: "Parts", technician: "Who comes", cancel: "Cancellation", quote: "How pricing works",
+    response: "Response time", language: "The team", demo: "About this demo", human: "About this demo",
+    capabilities: "About this demo", thanks: "About this demo", goodbye: "About this demo", greeting: "About this demo"
   };
 
   const CHIPS = {
-    price: ["What's included?", "How do I book?", "Do you take insurance?"],
+    price: ["What's included?", "Is there a callout fee?", "How do I book?"],
     duration: ["How much is it?", "What's included?", "How do I book?"],
     includes: ["How much is it?", "How long does it take?", "How do I book?"],
-    booking: ["When are you open?", "Where are you?", "Can I cancel?"],
-    hours: ["How do I book?", "Where are you?", "Do you see children?"],
-    insurance: ["Can I pay in instalments?", "How much is a check-up?", "How do I book?"],
-    payment: ["Do you take insurance?", "How much is whitening?", "How do I book?"],
-    location: ["When are you open?", "Is there parking?", "How do I book?"],
-    parking: ["Where are you?", "When are you open?", "How do I book?"],
-    emergency: ["How much is the emergency visit?", "When are you open?", "Where are you?"],
-    kid: ["How much is a kids' check-up?", "How do I book?", "I'm nervous about dentists"],
-    nervous: ["What happens on a first visit?", "How much is a check-up?", "How do I book?"],
-    firstvisit: ["What should I bring?", "How much is a check-up?", "Can I cancel?"],
-    cancel: ["How do I book?", "When are you open?", "Where are you?"],
-    demo: ["What can you answer?", "How much is a check-up?", "When are you open?"]
+    booking: ["Do you cover my area?", "When are you open?", "Is there a callout fee?"],
+    hours: ["Do you come at night?", "Do you cover my area?", "How do I book?"],
+    areas: ["How fast can you come?", "How do I book?", "When are you open?"],
+    plans: ["What does the plan include?", "How much is an AC service?", "How do I book?"],
+    warranty: ["What if it breaks again?", "How much is a callout?", "How do I book?"],
+    emergency: ["How much is the emergency callout?", "How fast can you come?", "Do you cover my area?"],
+    callout: ["How much is an AC service?", "How do I book?", "Do you cover my area?"],
+    quote: ["Is there a callout fee?", "How much is an AC service?", "How do I book?"],
+    response: ["Do you cover my area?", "How do I book?", "Is there a callout fee?"],
+    technician: ["How do I book?", "What if it breaks again?", "Do you cover my area?"],
+    demo: ["What can you answer?", "How much is an AC service?", "Do you cover my area?"]
   };
 
-  const DEFAULT_CHIPS = ["How much is a check-up?", "What's included?", "When are you open?"];
+  const DEFAULT_CHIPS = ["How much is an AC service?", "Is there a callout fee?", "Do you cover my area?"];
 
   /* ---------- the answer ---------- */
 
@@ -341,8 +359,8 @@
   function notOnPage(extra) {
     return {
       reply: "I don't have that on this page, so I would rather say so than guess. " +
-        "The studio answers it directly on WhatsApp " + B.whatsapp + ". " + (extra || "") +
-        "I can help with services and prices, what is included, hours, insurance and payment, and booking.",
+        "The office answers it directly on WhatsApp " + B.whatsapp + ". " + (extra || "") +
+        "I can help with jobs and prices, what is included, coverage areas, the callout fee, the Care Plan, warranty and booking.",
       source: "Not on this page",
       chips: ["What can you answer?", "How much is a check-up?", "How do I book?"],
       unknown: true,
@@ -432,6 +450,6 @@
     business: B,
     suggestions: SUGGESTIONS,
     answer: answer,
-    welcome: "Hello. I'm the assistant for " + B.name + ". Ask me about prices, what a visit includes, opening hours, insurance, or booking — I answer only from this page, and I say so when I don't know."
+    welcome: "Hello. I'm the assistant for " + B.name + ". Ask me about a job and its price, what a visit includes, coverage areas, the callout fee, the Care Plan or booking — I answer only from this page, and I say so when I don't know."
   };
 });
