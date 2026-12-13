@@ -2,17 +2,17 @@
 
 A working demo of the thing this studio sells: a chat assistant on a small business's site that answers visitor questions **from that business's own content** — services, prices, hours, what's included, insurance, how to book — and says plainly when it does not know instead of inventing an answer.
 
-**Demo only.** Stanley Dental Studio is fictional. There is no real booking, no real phone number, and no real clinic.
+**Demo only.** Northline Home Services is fictional. There are no real jobs, no real phone number and no real company.
 
 Live: https://mostafaessamdev.github.io/ai-assistant-demo/
 
 ## What it does
 
-- Answers questions about the ten treatments on the page, their prices, what each visit includes and how long it takes.
-- Handles paraphrases ("how much is a check up", "what does a crown cost", "how expensive is whitening") through a synonym layer, not a list of canned replies.
-- Handles follow-ups: after "how much is whitening?", "and how long does that take?" and "and cleaning?" resolve against the previous turn.
-- Answers two-part questions ("how much are braces and implants").
-- Refuses honestly: topics the page does not cover (veneers, extractions, gum treatment, sedation) get "that is not on this page" plus the WhatsApp handoff, never a made-up price.
+- Answers questions about the ten jobs on the page, their fixed prices, what each visit includes and how long it takes.
+- Handles paraphrases ("how much is an AC service", "what does a gas refill cost", "my AC is not cooling, how much to fix it") through a synonym layer, not a list of canned replies.
+- Handles follow-ups: after "how much is an AC service?", "and is there a callout fee?" and "and a blocked drain?" resolve against the previous turn.
+- Answers two-part questions ("how much are braces and implants" → "how much for a leak and a drain").
+- Refuses honestly: topics the page does not cover (washing machines, CCTV, pest control, roofing, generators) get "that is not on this page" plus the WhatsApp handoff, never a made-up price.
 - Labels every answer with where it came from on the page.
 
 ## How it works
