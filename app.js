@@ -15,8 +15,8 @@
   $("#hero-intro").textContent = B.intro;
   $("#address-line").textContent = B.address;
   $("#address-note").textContent = B.addressNote;
-  $("#parking-line").textContent = B.facts.parking;
-  $("#first-visit").textContent = B.facts.firstVisit;
+  $("#parking-line").textContent = B.facts.coverage;
+  $("#first-visit").textContent = B.facts.quote;
   $("#hours-note").textContent = B.hoursNote;
 
   /* open / closed, in Alexandria time */
@@ -48,7 +48,7 @@
   openPill.appendChild(el("b", "", state.open ? "Open now" : "Closed now"));
   openPill.appendChild(el("span", "", state.open ? "until " + B.hours.find((h) => h.day === alexandriaNow().day).close : state.label.replace("Closed · ", "")));
   meta.appendChild(openPill);
-  [["Same-day", "emergency slots"], ["Arabic &", "English"]].forEach(function (pair) {
+  [["24/7", "emergency line"], ["Fixed prices", "before work"]].forEach(function (pair) {
     const p = el("span", "pill");
     p.appendChild(el("b", "", pair[0]));
     p.appendChild(el("span", "", pair[1]));
