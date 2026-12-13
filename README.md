@@ -31,3 +31,5 @@ Swap `data.js` for a real business's content and the same assistant answers for 
 ## Run it locally
 
 Open `index.html`, or `python3 -m http.server` in this folder.
+
+<!-- rebuild trigger -->
