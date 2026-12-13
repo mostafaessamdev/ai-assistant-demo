@@ -1,201 +1,200 @@
 /* ============================================================
-   Stanley Dental Studio — demo content
+   Northline Home Services — demo content
    One source of truth: the page renders from this file, and the
-   assistant answers only from it. Nothing here is a real business.
+   assistant answers only from it. Nothing here is a real company.
    ============================================================ */
 const BUSINESS = {
   demo: true,
-  name: "Stanley Dental Studio",
-  shortName: "Stanley Dental",
-  kind: "Dental studio",
+  name: "Northline Home Services",
+  shortName: "Northline",
+  kind: "AC, plumbing and electrical",
   city: "Alexandria",
-  tagline: "Quiet, careful dentistry on the Alexandria seafront.",
+  tagline: "Fixed prices. Same-day callouts. Someone actually turns up.",
   intro:
-    "A four-chair studio in Stanley. Same-day emergency slots every morning, written treatment plans before anything starts, and prices you can read before you walk in.",
-  address: "14 El-Gaish Road, Stanley, Alexandria",
-  addressNote: "Second floor, above the corner pharmacy. Lift in the lobby.",
+    "Two vans and four technicians covering the eastern side of Alexandria. You get a fixed price before anyone starts, a photo of the technician on WhatsApp, and a 90-day guarantee on the work.",
+  address: "Base: 6 Ahmed Shawky Street, Sidi Gaber, Alexandria",
+  addressNote: "We come to you. No shop to visit.",
   phone: "0100 000 0000",
   whatsapp: "0100 000 0000",
-  email: "hello@stanleydental.example",
+  email: "dispatch@northline.example",
   languages: "Arabic and English",
   hours: [
-    { day: "Saturday", open: "10:00", close: "20:00" },
-    { day: "Sunday", open: "10:00", close: "20:00" },
-    { day: "Monday", open: "10:00", close: "20:00" },
-    { day: "Tuesday", open: "10:00", close: "20:00" },
-    { day: "Wednesday", open: "10:00", close: "20:00" },
-    { day: "Thursday", open: "10:00", close: "20:00" },
-    { day: "Friday", open: "14:00", close: "20:00" }
+    { day: "Saturday", open: "08:00", close: "20:00" },
+    { day: "Sunday", open: "08:00", close: "20:00" },
+    { day: "Monday", open: "08:00", close: "20:00" },
+    { day: "Tuesday", open: "08:00", close: "20:00" },
+    { day: "Wednesday", open: "08:00", close: "20:00" },
+    { day: "Thursday", open: "08:00", close: "20:00" },
+    { day: "Friday", open: "10:00", close: "20:00" }
   ],
-  hoursNote: "Emergency slots are held open 10:00–12:00 every day. The last booked appointment starts at 19:15.",
-  currency: "EGP",
+  hoursNote: "Emergency line runs 24 hours, every day, including Fridays and holidays. Normal jobs are booked in two-hour windows.",
 
   services: [
     {
-      id: "checkup",
-      name: "Check-up and clean",
-      short: "Exam, scale and polish",
-      price: 600,
-      priceLabel: "600 EGP",
-      duration: "30 minutes",
-      includes: ["A full exam", "Scale and polish", "X-rays if they are needed", "A written plan with prices"],
-      note: "First visits always end with a written plan, so you can decide at home.",
+      id: "acservice",
+      name: "AC service",
+      short: "Clean, gas check, filter wash",
+      price: 450,
+      priceLabel: "450 EGP per unit",
+      duration: "60 to 90 minutes",
+      includes: ["Filter wash and coil clean", "Gas pressure check", "Drain line flush", "A written note of anything worn"],
+      note: "Most breakdowns start with a filter nobody washed. Six-monthly is the interval that keeps a unit alive.",
       tag: "Most booked"
     },
     {
-      id: "whitening",
-      name: "In-chair whitening",
-      short: "Two rounds in one sitting",
-      price: 3500,
-      priceLabel: "3,500 EGP",
-      duration: "60 minutes, one visit",
-      includes: ["A shade check before and after", "Two whitening rounds", "Take-home trays and gel", "A sensitivity kit"],
-      note: "Most people lift three to six shades in one visit. It is not recommended during pregnancy.",
+      id: "gas",
+      name: "AC gas refill",
+      short: "When it runs but never gets cold",
+      price: 900,
+      priceLabel: "from 900 EGP",
+      duration: "90 minutes",
+      includes: ["A leak test first", "Refrigerant to the maker's spec", "A pressure reading after the fill"],
+      note: "If the leak test finds a leak, we fix that first — topping up a leaking unit is money thrown away, and we will say so.",
+      tag: ""
+    },
+    {
+      id: "install",
+      name: "AC installation",
+      short: "New unit, bracket, pipe run",
+      price: 1200,
+      priceLabel: "1,200 EGP per unit",
+      duration: "2 to 3 hours",
+      includes: ["Bracket and wall penetration", "Up to 3 metres of pipe", "Vacuum and test run", "Old unit removal if you want it"],
+      note: "Longer pipe runs are 180 EGP per extra metre, quoted before we start.",
+      tag: ""
+    },
+    {
+      id: "leak",
+      name: "Plumbing leak",
+      short: "Dripping pipe, damp wall, burst joint",
+      price: 350,
+      priceLabel: "from 350 EGP",
+      duration: "45 to 60 minutes",
+      includes: ["Finding the leak", "The repair itself", "A pressure test afterwards", "Clean-up of the work area"],
+      note: "A leak inside a finished wall is quoted after we open it, never before — we will show you the pipe before we touch it.",
+      tag: ""
+    },
+    {
+      id: "drain",
+      name: "Blocked drain",
+      short: "Sink, shower or floor drain",
+      price: 500,
+      priceLabel: "500 EGP",
+      duration: "60 minutes",
+      includes: ["Rodding or jetting", "A camera check if it keeps coming back", "Testing with a full flow"],
+      note: "If it blocks again within 30 days we come back and clear it for free.",
       tag: "Same day"
     },
     {
-      id: "filling",
-      name: "Composite filling",
-      short: "Tooth-coloured, same day",
-      price: 900,
-      priceLabel: "from 900 EGP per tooth",
-      duration: "45 minutes",
-      includes: ["Numbing", "Decay removal", "A tooth-coloured filling", "A bite check"],
-      note: "Small cavities are usually done in one visit. Large ones may need a crown instead.",
+      id: "heater",
+      name: "Water heater",
+      short: "Replace or repair a boiler",
+      price: 700,
+      priceLabel: "from 700 EGP to fit",
+      duration: "2 hours",
+      includes: ["Draining and removal of the old unit", "Fitting and sealing", "A safety check on the thermostat", "Old unit taken away"],
+      note: "The heater itself is separate: a 50-litre unit is 4,200 EGP supplied, or we fit one you bought yourself for the same labour price.",
       tag: ""
     },
     {
-      id: "rootcanal",
-      name: "Root canal",
-      short: "Saving an infected tooth",
-      price: 2500,
-      priceLabel: "from 2,500 EGP",
+      id: "toilet",
+      name: "Toilet or tap replacement",
+      short: "Swap a WC, basin or mixer",
+      price: 600,
+      priceLabel: "from 600 EGP",
       duration: "60 to 90 minutes",
-      includes: ["X-rays", "Cleaning and sealing the canal", "A temporary filling"],
-      note: "Usually one visit. An infected tooth can need a second. A crown afterwards is 4,500 EGP.",
+      includes: ["Removing the old fitting", "New seals and connectors", "Fitting and testing for leaks"],
+      note: "Fittings are charged separately unless you already have them.",
       tag: ""
     },
     {
-      id: "crown",
-      name: "Zirconia crown",
-      short: "Two visits, seven days apart",
-      price: 4500,
-      priceLabel: "4,500 EGP per tooth",
-      duration: "Two visits",
-      includes: ["Preparing the tooth", "A digital scan (no putty trays)", "A temporary crown", "Fitting seven days later"],
-      note: "Zirconia only. We do not fit metal crowns.",
+      id: "electric",
+      name: "Sockets and switches",
+      short: "Dead socket, tripping breaker, new point",
+      price: 250,
+      priceLabel: "from 250 EGP",
+      duration: "30 to 60 minutes",
+      includes: ["Fault finding", "The repair or a new point", "A test of the circuit", "A note of anything unsafe"],
+      note: "New wiring runs and full board work are quoted on site; we do not do them at the socket price.",
       tag: ""
-    },
-    {
-      id: "braces",
-      name: "Braces",
-      short: "Fixed braces, all visits included",
-      price: 18000,
-      priceLabel: "from 18,000 EGP, all visits included",
-      duration: "18 to 24 months",
-      includes: ["X-rays and photos", "Fitting", "Monthly adjustments", "Retainers at the end"],
-      note: "The first consultation about braces is free.",
-      tag: "Free consult"
-    },
-    {
-      id: "implant",
-      name: "Dental implant",
-      short: "For a missing tooth",
-      price: 15000,
-      priceLabel: "from 15,000 EGP per implant",
-      duration: "Three visits over three to four months",
-      includes: ["A 3D scan", "The implant", "The healing check", "The crown on top is 4,500 EGP extra"],
-      note: "It needs enough bone. The scan at the first visit tells us that.",
-      tag: ""
-    },
-    {
-      id: "kids",
-      name: "Kids' check-up",
-      short: "Ages three and up",
-      price: 400,
-      priceLabel: "400 EGP",
-      duration: "20 minutes",
-      includes: ["A gentle exam", "Fluoride varnish", "A no-drill first visit", "A sticker, honestly"],
-      note: "A parent stays in the room. If a child needs treatment, we explain it to them before anything happens.",
-      tag: "Ages 3+"
     },
     {
       id: "emergency",
-      name: "Same-day emergency",
-      short: "Pain, swelling, a broken tooth",
-      price: 500,
-      priceLabel: "500 EGP including an X-ray",
-      duration: "20 to 40 minutes",
-      includes: ["An exam", "An X-ray", "Pain relief the same day", "A plan for the fix"],
-      note: "Slots are held open 10:00–12:00. Call before 11:00 and you are almost always seen that morning.",
-      tag: "Same day"
+      name: "Emergency callout",
+      short: "Nights, Fridays, holidays",
+      price: 300,
+      priceLabel: "300 EGP on top of the job",
+      duration: "We aim to be there within 60 minutes",
+      includes: ["A real person on the phone, not a queue", "A technician dispatched", "The same fixed price for the repair"],
+      note: "No water, no power, or a leak you cannot stop: call and say that first, and you go to the front of the list.",
+      tag: "24/7"
     },
     {
-      id: "xray",
-      name: "X-ray on its own",
-      short: "If you just need the image",
-      price: 150,
-      priceLabel: "150 EGP",
-      duration: "5 minutes",
-      includes: ["A digital X-ray", "A copy sent to you"],
-      note: "Free if you book any treatment on the same day.",
-      tag: ""
+      id: "plan",
+      name: "Care Plan",
+      short: "Two visits a year, no callout fee",
+      price: 2400,
+      priceLabel: "2,400 EGP a year",
+      duration: "Two AC services and one plumbing check",
+      includes: ["Two AC services a year", "One plumbing and drain check", "No callout fee on any job", "10% off parts", "Priority in the queue"],
+      note: "One plan covers one home, up to four AC units. Cancel any time before the next visit and you pay nothing further.",
+      tag: "Best value"
     }
   ],
 
   facts: {
-    insurance:
-      "We take cash and cards. We bill MetLife and AXA directly — you pay only the part they do not cover. With any other insurer we give you an itemised invoice with diagnosis codes so you can claim it back.",
-    payment:
-      "Cash, Visa and Mastercard, and InstaPay. Anything over 10,000 EGP can be split into three payments across the treatment, with no interest and no extra fee.",
+    quote:
+      "You get a fixed price before anyone picks up a tool. No hourly billing, no surprise on the invoice. If the job turns out bigger than the quote, the technician stops and re-quotes — you decide whether to go ahead.",
+    callout:
+      "A callout is 150 EGP and it covers the visit and the diagnosis. If you go ahead with the repair, the 150 comes off the repair price. You only pay it on its own if you decide not to fix it.",
+    coverage:
+      "We cover Stanley, Sidi Gaber, Gleem, Sidi Bishr, Smouha, Kafr Abdo, Miami and Mandara. Inside that area a normal job is same-day or next morning. Outside it, message us and we will say honestly whether we can come.",
+    areas:
+      "Stanley, Sidi Gaber, Gleem, Sidi Bishr, Smouha, Kafr Abdo, Miami and Mandara. If you are just outside, ask — sometimes it is a yes.",
+    hours:
+      "Normal jobs run 08:00 to 20:00, Saturday to Thursday, and 10:00 to 20:00 on Friday. The emergency line is 24 hours, every day.",
+    emergency:
+      "No water, no power, or a leak you cannot stop: call 0100 000 0000 and say that first. The emergency line is answered 24 hours, and we aim to be with you within 60 minutes inside our area. The callout is 300 EGP on top of the repair.",
     booking:
-      "WhatsApp 0100 000 0000 or call the same number. Tell us what is wrong and roughly when you can come, and we reply with two or three slots. Same-day emergency slots are released at 10:00.",
-    cancellation:
-      "Free to cancel or move up to 12 hours before. Later than that, or not showing up, is 200 EGP — the slot is held for you and nobody else can take it.",
-    firstVisit:
-      "Come ten minutes early with an ID and your insurance card if you have one. The first visit is an exam and X-rays; nothing is drilled on a first visit unless you are in pain and you say go ahead.",
-    parking:
-      "Street parking on El-Gaish is easy after 18:00 and hard before it. There is a paid lot 40 metres south of the building, 15 EGP an hour.",
-    languages: "Everyone at the studio speaks Arabic and English. One dentist also speaks French.",
-    sterilization:
-      "Every instrument is autoclaved per patient, sealed, and opened in front of you. Handpieces are sterilised between patients too.",
-    walkin:
-      "Walk-ins are seen if there is a gap, but booked patients come first. For pain, call first — we will tell you honestly whether to come now or wait for a slot.",
-    kidsPolicy:
-      "We see children from three years old. First visits are a look, a count and a polish, with no drills, so the chair does not become a scary place.",
-    nervous:
-      "Tell us when you book. We go slower, explain each step before doing it, and stop whenever you raise a hand. Nervous patients are most of what we see.",
-    covid:
-      "Masks are optional now. The waiting room is aired between patients and there are HEPA filters in every room.",
-    referral:
-      "No referral needed. If you were sent by another dentist, bring their X-rays or ask them to send them over and we will use them instead of retaking.",
+      "WhatsApp 0100 000 0000 with what is wrong and your area, and you get two or three slots back, usually within 15 minutes during working hours. Booking a normal job is free; nothing is charged until a technician is on the way.",
+    payment:
+      "Cash, card on the spot, or InstaPay. Companies can be invoiced with 7-day terms. The technician gives you a receipt with the fixed price on it before leaving.",
     warranty:
-      "Fillings are guaranteed for a year and crowns for three, as long as you come to the six-month check.",
-    wait:
-      "Booked patients are usually seen within ten minutes of their slot. Evenings and Saturdays are the busiest."
+      "90 days on the labour for every job, and if the same fault comes back inside that window we return free. Parts carry the maker's own warranty, which is usually a year.",
+    parts:
+      "Genuine parts where they exist. Where they do not, we offer a compatible part and tell you the price difference up front rather than fitting it quietly.",
+    technicians:
+      "Every technician is ID-checked, in uniform, and you get their photo and name on WhatsApp before they set off. Two of the four are the owners.",
+    cancel:
+      "Free to cancel or move any time before a technician is dispatched. After dispatch it is 150 EGP, because the van is already on the road.",
+    response:
+      "Inside our area, an emergency call is usually answered by a technician within 60 minutes. Booked jobs run in two-hour windows, and you get a message when the van leaves.",
+    languages: "Arabic and English on the phone and on WhatsApp.",
+    demo:
+      "This is a demo of the assistant, not a real company. Northline Home Services is fictional: the prices, the technicians and the phone number are made up for the demo."
   },
 
   faq: [
-    { q: "Do I need to book, or can I walk in?", a: "Walk-ins are seen if there is a gap, but booked patients come first. For pain, call first." },
-    { q: "How much is a check-up?", a: "600 EGP, including X-rays if they are needed." },
-    { q: "Do you take my insurance?", a: "We bill MetLife and AXA directly. With others we give you an invoice to claim back." },
-    { q: "Can I pay in instalments?", a: "Anything over 10,000 EGP can be split into three payments." },
-    { q: "Do you see children?", a: "From three years old. A parent stays in the room." }
+    { q: "How do I know the price before you start?", a: "The technician quotes a fixed price for the job and you approve it before any work. No hourly billing." },
+    { q: "Is there a callout fee?", a: "150 EGP, and it comes off the repair price if you go ahead." },
+    { q: "Do you come at night?", a: "Yes — 24-hour emergency line, 300 EGP on top of the repair." },
+    { q: "Which areas do you cover?", a: "Stanley, Sidi Gaber, Gleem, Sidi Bishr, Smouha, Kafr Abdo, Miami and Mandara." },
+    { q: "What if it breaks again?", a: "90 days on labour. Same fault inside that window, we come back free." }
   ]
 };
 
 /* how each service is spoken about in a sentence */
 const LINES = {
-  checkup: { price: "A check-up and clean is 600 EGP, with X-rays included if you need them.", time: "It takes about 30 minutes." },
-  whitening: { price: "In-chair whitening is 3,500 EGP for the visit, take-home trays and the sensitivity kit.", time: "It is one visit of about 60 minutes." },
-  filling: { price: "A composite filling starts at 900 EGP per tooth.", time: "It takes about 45 minutes." },
-  rootcanal: { price: "A root canal starts at 2,500 EGP.", time: "It is 60 to 90 minutes, usually in one visit." },
-  crown: { price: "A zirconia crown is 4,500 EGP per tooth.", time: "It is two visits, seven days apart." },
-  braces: { price: "Braces start at 18,000 EGP with every visit included. Clear aligners start at 45,000 EGP.", time: "Treatment runs 18 to 24 months, with a monthly adjustment." },
-  implant: { price: "An implant starts at 15,000 EGP, and the crown on top is another 4,500 EGP.", time: "It is three visits over three to four months." },
-  kids: { price: "A kids' check-up is 400 EGP.", time: "It takes about 20 minutes." },
-  emergency: { price: "A same-day emergency visit is 500 EGP, including the X-ray.", time: "It takes 20 to 40 minutes, and you are out of pain the same day." },
-  xray: { price: "An X-ray on its own is 150 EGP.", time: "It takes five minutes." }
+  acservice: { price: "An AC service is 450 EGP per unit, or 1,200 EGP for three units booked together.", time: "It takes 60 to 90 minutes per unit." },
+  gas: { price: "A gas refill starts at 900 EGP, and that includes a leak test before anything goes in.", time: "It takes about 90 minutes." },
+  install: { price: "Installation is 1,200 EGP per unit, including up to three metres of pipe.", time: "It takes two to three hours per unit." },
+  leak: { price: "A plumbing leak repair starts at 350 EGP.", time: "It usually takes 45 to 60 minutes." },
+  drain: { price: "Clearing a blocked drain is 500 EGP.", time: "It takes about an hour." },
+  heater: { price: "Fitting a water heater starts at 700 EGP for the labour; the heater itself is separate.", time: "It takes about two hours." },
+  toilet: { price: "Swapping a toilet, basin or mixer starts at 600 EGP.", time: "It takes 60 to 90 minutes." },
+  electric: { price: "Sockets and switches start at 250 EGP.", time: "It takes 30 to 60 minutes." },
+  emergency: { price: "The emergency callout is 300 EGP on top of the repair price.", time: "We aim to be with you within 60 minutes." },
+  plan: { price: "The Care Plan is 2,400 EGP a year for one home, up to four units.", time: "It covers two AC services and one plumbing check a year." }
 };
 BUSINESS.services.forEach(function (s) { Object.assign(s, LINES[s.id] || {}); });
 
